@@ -1,71 +1,106 @@
-# O início
+# Capítulo 1: Início e Configuração do Ambiente
 
-## Pacotes
-Go é baseado em pacotes.
+*Parte do [Workshop Prático de Go (Golang) para Iniciantes](../README.md) — escrito por **Diego Bernardes Gaulke**.*
 
-O Pacote *main* é o pacote que diz ao compilador que o programa em questão é um executável. Ele é o ponto de entrada de uma aplicação.
+---
 
-```golang
+## Instalação
+
+Instalar o Go é simples e direto em qualquer sistema operacional (Linux, macOS ou Windows):
+
+1. Acesse a página oficial de downloads em [go.dev/dl](https://go.dev/dl/) e baixe o instalador para o seu sistema.
+2. Siga as instruções do instalador padrão.
+3. Abra o terminal e confirme se a instalação funcionou:
+
+```bash
+go version
+```
+
+Se tudo deu certo, você verá a versão instalada (por exemplo, `go version go1.23.x ...`).
+
+---
+
+## Workspace e Go Modules
+
+Antigamente, o Go exigia que todos os projetos ficassem dentro de uma pasta específica definida pela variável de ambiente `GOPATH`. **Isso não é mais necessário.**
+
+Hoje, o Go utiliza **Go Modules**, o que permite criar seus projetos em qualquer pasta do computador. O `GOPATH` ainda existe nos bastidores (por padrão em `~/go` no Linux/macOS), mas serve apenas para armazenar cache de dependências e binários instalados.
+
+Para começar um projeto moderno em Go, criamos uma pasta e inicializamos um módulo:
+
+```bash
+mkdir hello-go
+cd hello-go
+go mod init github.com/diegogaulke/hello-go
+```
+
+Esse comando cria um arquivo `go.mod`, que funciona como a identidade do seu projeto e gerencia as dependências dele.
+
+---
+
+## Pacotes e o `package main`
+
+Todo código em Go é organizado em **pacotes**.
+
+O pacote `main` tem um papel especial: ele avisa ao compilador que aquele código deve gerar um **programa executável** (e não uma biblioteca para ser importada por outros projetos). Ele é o ponto de entrada da aplicação.
+
+```go
 package main
 ```
 
-## Workspace
+---
 
-O Worskpace do Go é definido pela variável de ambiente ```GOPATH```
+## Hello World
 
-Todos seus projetos e códigos Go devem ser escritos na pasta definida pelo ```GOPATH``` setado.
+Dentro da pasta `hello-go`, crie um arquivo chamado `main.go` com o seguinte conteúdo:
 
-O Go procura por pacotes a partir da raiz do ```GOPATH``` e do ```GOROOT```.
-
-```GOROOT``` é o local onde foi feita a  instalação do Go.
-
-Uma boa prática é criar uma pasta com o nome ```go``` na raiz da pasta de seu usuário no sistema operacional.
-
-Exemplo de ```GOPATH``` e ```GOROOT``` no linux
-```
-GOPATH="/home/diego/go"
-GOROOT="/usr/local/go"
-```
-
-# Hello World
-
-Crie um arquivo chamado *main.go* com o seguinte conteúdo:
-
-```golang
+```go
 package main
 
-import (
- "fmt"
-)
+import "fmt"
 
-func main(){
-  fmt.Println("Hello World!")
+func main() {
+	fmt.Println("Hello, World!")
 }
 ```
 
-No exemplo acima, a primeira linha indica que este arquivo Go pertence ao pacote *main*.
+Entendendo cada parte do código:
 
-Logo após temos uma declaração de importação de outro pacote, o *fmt*. O pacote *fmt* provê funções de formatação de I/O.
+* **`package main`**: Define que este arquivo faz parte do pacote executável principal.
+* **`import "fmt"`**: Importa o pacote `fmt` da biblioteca padrão do Go, que fornece funções de formatação e I/O (*Input/Output* — Entrada e Saída).
+* **`func main()`**: É a função executada automaticamente quando o programa inicia.
+* **`fmt.Println(...)`**: Função do pacote `fmt` que imprime o texto no terminal e quebra a linha ao final.
 
-Importamos o pacote utilizando a palavra reservada *import*.
+---
 
-```func main()``` é o ponto principal de entrada para aplicação.
+## Executando e Compilando
 
-```Println``` é a função do pacote *fmt* que imprime "hello world".
+Você tem duas formas principais de rodar o seu código pelo terminal:
 
-Vamos compilar o código:
+### 1. Executar direto (ideal durante o desenvolvimento)
+O comando `go run` compila e executa o código em um único passo, sem deixar um arquivo binário salvo na pasta:
+
+```bash
+go run .
 ```
-go build main.go
+
+### 2. Compilar um executável (ideal para distribuição)
+O comando `go build` gera um binário nativo com o nome do seu módulo (`hello-go` no Linux/macOS ou `hello-go.exe` no Windows):
+
+```bash
+go build
 ```
 
-Isto vai gerar um binário chamado *main*.
-Vamos executar ele:
-```
-./main
+Depois, basta executar o binário gerado:
+
+```bash
+./hello-go
 ```
 
-Existe uma maneira mais simples de rodar o código Go, que abstrai a compilação.
+> **Dica prática:** O Go também permite compilar para outros sistemas operacionais diretamente da sua máquina (por exemplo, gerar um executável Windows estando no Linux ou macOS), o que facilita muito a entrega de aplicações em produção.
 
-```
-go run main.go
-```
+---
+
+[← Voltar ao Índice](../README.md) | [Próximo: Variáveis →](../ch02-variaveis)
+
+*Material mantido por **Diego Bernardes Gaulke**.*
